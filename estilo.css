@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.painel-voo {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+}
+
+#imagem-aviao {
+    width: 150px;
+    border: 3px solid #ccc; /* Borda inicial (solo) */
+    border-radius: 5px;
+    transition: all 0.5s ease; /* Transição para animação suave */
+}
+
+/* 1. Classe para o status e imagem quando o avião está no solo */
+.status-solo {
+    color: red;
+    font-weight: bold;
+}
+
+/* 2. Classe para o status e imagem quando o avião está em voo (Desafio Extra) */
+.status-voo-ar {
+    color: green;
+    font-weight: bold;
+}
+
+/* Mudar a borda da imagem quando estiver no ar */
+.borda-em-voo {
+    border-color: green !important;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}

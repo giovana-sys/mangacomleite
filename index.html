@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <div class="painel-voo">
+        <h1>Sistema de Controle de Voo (Classe Voo)</h1>
+
+        <img id="imagem-aviao" src="aviao.png" alt="Desenho de um avião">
+
+        <p>
+            **Voo:** <span id="codigo-voo">...</span> | 
+            **Origem:** <span id="origem-voo">...</span> | 
+            **Destino:** <span id="destino-voo">...</span>
+        </p>
+
+        <p id="status-voo" class="status-solo">Status: **NO SOLO**</p>
+        <p>
+            **Altitude:** <span id="altitude-voo">0</span> metros
+        </p>
+
+        <div class="controles">
+            <button id="btn-decolar">Decolar</button>
+            <button id="btn-pousar">Pousar</button>
+            
+            <button id="btn-altitude">Ganhar Altitude</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    // A classe é o molde para criar objetos (neste caso, Voos)
+class Voo {
+    // Método construtor: Define como o objeto é criado e seus atributos iniciais
+    constructor(codigo, origem, destino) {
+        // O 'this' refere-se ao objeto Voo que está sendo criado.
+        // Ele armazena os atributos (características) do voo.
+        this.codigo = codigo;
+        this.origem = origem;
+        this.destino = destino;
+        this.status = "NO SOLO (Embarque)"; // Atributo para o status inicial
+        this.altitude = 0; // Novo atributo numérico para o desafio extra
+        this.elementoStatus = document.getElementById('status-voo');
+        this.elementoAltitude = document.getElementById('altitude-voo');
+        this.elementoImagem = document.getElementById('imagem-aviao');
+
+        // Atualiza o painel com as informações iniciais
+        this.atualizarPainel();
+    }
+
+    // Método para atualizar os elementos visuais no HTML (DOM)
+    atualizarPainel() {
+        // Encontra os elementos pelo ID e atualiza o conteúdo
+        document.getElementById('codigo-voo').textContent = this.codigo;
+        document.getElementById('origem-voo').textContent = this.origem;
+        document.getElementById('destino-voo').textContent = this.destino;
+        this.elementoAltitude.textContent = `${this.altitude} metros`;
+        
+        // Atualiza o Status e as classes CSS (Desafio Extra)
+        this.elementoStatus.textContent = `Status: **${this.status}**`;
+
+        // Remove e adiciona as classes para mudar a cor do status e a borda da imagem
+        if (this.status.includes("EM VOO")) {
+            this.elementoStatus.classList.remove('status-solo');
+            this.elementoStatus.classList.add('status-voo-ar');
+            this.elementoImagem.classList.add('borda-em-voo');
+        } else {
+            this.elementoStatus.classList.remove('status-voo-ar');
+            this.elementoStatus.classList.add('status-solo');
+            this.elementoImagem.classList.remove('borda-em-voo');
+        }
+    }
+
+    // Método Decolar: Uma ação que o objeto Voo pode executar
+    decolar() {
+        if (this.status.includes("NO SOLO")) {
+            this.status = "EM VOO (Subindo)";
+            this.altitude = 500; // Define uma altitude inicial ao decolar
+            console.log(`Voo ${this.codigo} decolou com sucesso!`);
+            this.atualizarPainel();
+        } else {
+            console.log(`Voo ${this.codigo} já está no ar!`);
+        }
+    }
+
+    // Método Pousar: Outra ação que o objeto Voo pode executar
+    pousar() {
+        if (this.status.includes("EM VOO")) {
+            this.status = "NO SOLO (Aterrizado)";
+            this.altitude = 0; // Zera a altitude ao pousar
+            console.log(`Voo ${this.codigo} pousou com segurança!`);
+            this.atualizarPainel();
+        } else {
+            console.log(`Voo ${this.codigo} já está no solo!`);
+        }
+    }
+
+    // NOVO MÉTODO (Atualizar Status / Altitude): Para modificar uma nova informação
+    // Escolhemos 'Ganhar Altitude' para modificar a informação numérica
+    atualizarAltitude() {
+        if (this.status.includes("EM VOO")) {
+            this.altitude += 1000; // Aumenta a altitude em 1000 metros
+            this.status = `EM VOO (Altitude: ${this.altitude}m)`;
+            console.log(`Voo ${this.codigo} ganhou altitude. Altitude atual: ${this.altitude}m`);
+            this.atualizarPainel();
+        } else {
+            console.log(`Não é possível ganhar altitude. O voo ${this.codigo} está no solo.`);
+        }
+    }
+}
+
+// 1. Criação do Objeto: Instancia a classe Voo para criar nosso voo virtual.
+// Modifique os valores iniciais aqui!
+const meuVoo = new Voo("AFR101", "Paris", "Tóquio");
+
+// 2. Integração com o DOM: Adiciona ouvintes de evento aos botões
+// Garantimos que a função só será executada após o carregamento total da página
+document.addEventListener('DOMContentLoaded', () => {
+    // Associa o método decolar() do objeto meuVoo ao clique do botão Decolar
+    document.getElementById('btn-decolar').addEventListener('click', () => {
+        meuVoo.decolar();
+    });
+
+    // Associa o método pousar() do objeto meuVoo ao clique do botão Pousar
+    document.getElementById('btn-pousar').addEventListener('click', () => {
+        meuVoo.pousar();
+    });
+
+    // Associa o novo método atualizarAltitude() ao novo botão
+    document.getElementById('btn-altitude').addEventListener('click', () => {
+        meuVoo.atualizarAltitude();
+    });
+});
+Explicação do JavaScript 
+    
+</body>
+</html>
+
+
